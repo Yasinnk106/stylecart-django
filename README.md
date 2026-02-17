@@ -1,0 +1,1 @@
+# stylecart-django
