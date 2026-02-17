@@ -1,0 +1,169 @@
+{% extends "store/base.html" %}
+
+{% block title %}Checkout | StyleCart{% endblock %}
+
+{% block extra_head %}
+<style>
+    .checkout-card {
+        border: 0;
+        border-radius: 1rem;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+    }
+
+    .summary-image {
+        width: 64px;
+        height: 64px;
+        object-fit: cover;
+        border-radius: 0.6rem;
+    }
+
+    .payment-option {
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        border-radius: 0.8rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        cursor: pointer;
+    }
+
+    .payment-option:hover {
+        border-color: rgba(13, 110, 253, 0.5);
+    }
+
+    .payment-option.active {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+    }
+
+    .payment-option input[type="radio"] {
+        margin-top: 0.2rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card checkout-card p-4">
+                <h1 class="h4 mb-4">Checkout</h1>
+
+                {% if error_message %}
+                    <div class="alert alert-danger">{{ error_message }}</div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label" for="customer_name">Name</label>
+                        <input type="text" class="form-control" id="customer_name" name="customer_name" value="{{ form_data.customer_name }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="email">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" value="{{ form_data.email }}" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label" for="address">Address</label>
+                        <textarea class="form-control" id="address" name="address" rows="4" required>{{ form_data.address }}</textarea>
+                    </div>
+
+                    <h2 class="h6 mb-3">Payment Method</h2>
+                    <div class="d-flex flex-column gap-2 mb-4" id="paymentOptions">
+                        <label class="payment-option p-3 d-flex align-items-start gap-3 {% if form_data.payment_method == 'card' %}active{% endif %}">
+                            <input class="form-check-input payment-radio" type="radio" name="payment_method" value="card" {% if form_data.payment_method == 'card' %}checked{% endif %}>
+                            <div>
+                                <div class="fw-semibold"><i class="bi bi-credit-card me-2"></i>Credit/Debit Card</div>
+                                <div class="small text-muted">Pay using your card details (demo only).</div>
+                            </div>
+                        </label>
+
+                        <label class="payment-option p-3 d-flex align-items-start gap-3 {% if form_data.payment_method == 'upi' %}active{% endif %}">
+                            <input class="form-check-input payment-radio" type="radio" name="payment_method" value="upi" {% if form_data.payment_method == 'upi' %}checked{% endif %}>
+                            <div>
+                                <div class="fw-semibold"><i class="bi bi-phone me-2"></i>UPI</div>
+                                <div class="small text-muted">Fast payment via your UPI app.</div>
+                            </div>
+                        </label>
+
+                        <label class="payment-option p-3 d-flex align-items-start gap-3 {% if form_data.payment_method == 'cod' %}active{% endif %}">
+                            <input class="form-check-input payment-radio" type="radio" name="payment_method" value="cod" {% if form_data.payment_method == 'cod' %}checked{% endif %}>
+                            <div>
+                                <div class="fw-semibold"><i class="bi bi-cash-coin me-2"></i>Cash on Delivery</div>
+                                <div class="small text-muted">Pay when your order is delivered.</div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div id="cardFields" class="row g-3 mb-4 {% if form_data.payment_method != 'card' %}d-none{% endif %}">
+                        <div class="col-12">
+                            <label class="form-label" for="card_number">Card Number</label>
+                            <input type="text" class="form-control" id="card_number" name="card_number" value="{{ form_data.card_number }}" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="card_name">Name on Card</label>
+                            <input type="text" class="form-control" id="card_name" name="card_name" value="{{ form_data.card_name }}" placeholder="John Doe">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="card_expiry">Expiry Date</label>
+                            <input type="text" class="form-control" id="card_expiry" name="card_expiry" value="{{ form_data.card_expiry }}" placeholder="MM/YY">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="card_cvv">CVV</label>
+                            <input type="password" class="form-control" id="card_cvv" name="card_cvv" value="{{ form_data.card_cvv }}" placeholder="123">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg">Place Order</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card checkout-card p-4">
+                <h2 class="h5 mb-3">Order Summary</h2>
+                <div class="d-flex flex-column gap-3">
+                    {% for item in cart_items %}
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <div class="d-flex align-items-center gap-2">
+                                {% if item.product.image %}
+                                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="summary-image">
+                                {% else %}
+                                    <div class="summary-image bg-light d-flex align-items-center justify-content-center text-muted small">No image</div>
+                                {% endif %}
+                                <div>
+                                    <div class="fw-semibold">{{ item.product.name }}</div>
+                                    <div class="text-muted small">Qty: {{ item.quantity }}</div>
+                                </div>
+                            </div>
+                            <div class="fw-semibold">${{ item.item_total }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold">Total</span>
+                    <span class="h5 text-primary fw-bold mb-0">${{ grand_total }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (() => {
+        const radios = document.querySelectorAll(".payment-radio");
+        const options = document.querySelectorAll(".payment-option");
+        const cardFields = document.getElementById("cardFields");
+
+        const updatePaymentUI = () => {
+            const selected = document.querySelector(".payment-radio:checked")?.value;
+            options.forEach((opt) => {
+                const radio = opt.querySelector(".payment-radio");
+                opt.classList.toggle("active", radio?.checked);
+            });
+            cardFields.classList.toggle("d-none", selected !== "card");
+        };
+
+        radios.forEach((radio) => radio.addEventListener("change", updatePaymentUI));
+        updatePaymentUI();
+    })();
+</script>
+{% endblock %}

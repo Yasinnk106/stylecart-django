@@ -1,0 +1,255 @@
+{% extends "store/base.html" %}
+
+{% block title %}StyleCart | Modern Clothing Store{% endblock %}
+
+{% block extra_head %}
+<style>
+    .hero-banner {
+        background: linear-gradient(120deg, #121826 0%, #1c2d4b 45%, #234a8a 100%);
+        color: #fff;
+        border-radius: 1.5rem;
+        overflow: hidden;
+    }
+
+    .hero-copy {
+        padding: 3rem;
+    }
+
+    .hero-heading {
+        font-size: clamp(2rem, 4vw, 3.3rem);
+        font-weight: 800;
+        line-height: 1.1;
+    }
+
+    .hero-subtext {
+        color: #c8d8f8;
+        max-width: 38ch;
+    }
+
+    .hero-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.45rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .category-card,
+    .product-card,
+    .stat-card {
+        border: 0;
+        border-radius: 1.15rem;
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.09);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .category-card:hover,
+    .product-card:hover,
+    .stat-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 34px rgba(15, 23, 42, 0.16);
+    }
+
+    .category-link {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .product-image {
+        height: 320px;
+        object-fit: cover;
+        border-top-left-radius: 1.15rem;
+        border-top-right-radius: 1.15rem;
+        transition: transform 0.25s ease;
+    }
+
+    .product-card:hover .product-image {
+        transform: scale(1.03);
+    }
+
+    .price-tag {
+        color: #0b5ed7;
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    .view-btn {
+        border-radius: 0.8rem;
+        font-weight: 600;
+        padding: 0.65rem 1.25rem;
+    }
+
+    .wishlist-btn {
+        width: 2.2rem;
+        height: 2.2rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+    }
+
+    .section-space {
+        margin-top: 4.5rem;
+    }
+
+    .stat-value {
+        font-size: clamp(1.6rem, 2.8vw, 2rem);
+        font-weight: 800;
+        color: #18253d;
+        margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+        color: #6f7f98;
+        font-size: 0.95rem;
+        margin: 0;
+    }
+
+    @media (max-width: 767px) {
+        .hero-copy {
+            padding: 2rem 1.5rem;
+        }
+
+        .section-space {
+            margin-top: 3rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+    <section class="hero-banner mb-5">
+        <div class="hero-copy">
+            <span class="hero-pill mb-3">Spring-Summer Edit</span>
+            <h1 class="hero-heading mb-3">New Fashion Collection</h1>
+            <p class="hero-subtext mb-4">Trendy styles for men, women, and kids</p>
+            <a href="#products" class="btn btn-light btn-lg px-4 fw-semibold">Shop Now</a>
+        </div>
+    </section>
+
+    <section class="section-space">
+        <div class="row g-4">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card stat-card bg-white text-center h-100">
+                    <div class="card-body p-4">
+                        <div class="stat-value">2000+</div>
+                        <p class="stat-label">Satisfied Customers</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card stat-card bg-white text-center h-100">
+                    <div class="card-body p-4">
+                        <div class="stat-value">500+</div>
+                        <p class="stat-label">Products Sold</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card stat-card bg-white text-center h-100">
+                    <div class="card-body p-4">
+                        <div class="stat-value">4.8★</div>
+                        <p class="stat-label">Average Rating</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card stat-card bg-white text-center h-100">
+                    <div class="card-body p-4">
+                        <div class="stat-value">24/7</div>
+                        <p class="stat-label">Customer Support</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-space">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h2 class="h3 mb-0">Shop by Category</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <a class="category-link" href="{% url 'men_products' %}">
+                    <div class="card category-card h-100">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-2">Men</h3>
+                            <p class="text-muted mb-0">Sharp essentials and streetwear staples.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-12 col-md-4">
+                <a class="category-link" href="{% url 'women_products' %}">
+                    <div class="card category-card h-100">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-2">Women</h3>
+                            <p class="text-muted mb-0">Fresh silhouettes with elevated details.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-12 col-md-4">
+                <a class="category-link" href="{% url 'kids_products' %}">
+                    <div class="card category-card h-100">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-2">Kids</h3>
+                            <p class="text-muted mb-0">Fun, comfy picks for every daily adventure.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="section-space">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h2 class="h3 mb-0">Featured Products</h2>
+        </div>
+        <div class="row g-4">
+            {% for product in products %}
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+                    <div class="card product-card h-100 position-relative">
+                        <div class="position-absolute top-0 end-0 p-3">
+                            {% if user.is_authenticated %}
+                                <form method="post" action="{% url 'toggle_wishlist' product.id %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                    <button type="submit" class="btn btn-light rounded-circle shadow-sm wishlist-btn" aria-label="Toggle wishlist">
+                                        {% if product.id in wishlist_product_ids %}
+                                            <i class="bi bi-heart-fill text-danger"></i>
+                                        {% else %}
+                                            <i class="bi bi-heart"></i>
+                                        {% endif %}
+                                    </button>
+                                </form>
+                            {% else %}
+                                <a href="{% url 'login' %}" class="btn btn-light rounded-circle shadow-sm wishlist-btn" aria-label="Login to save wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </a>
+                            {% endif %}
+                        </div>
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" class="card-img-top product-image" alt="{{ product.name }}">
+                        {% else %}
+                            <div class="d-flex align-items-center justify-content-center bg-light text-muted product-image">No image</div>
+                        {% endif %}
+                        <div class="card-body d-flex flex-column p-4">
+                            <h5 class="card-title fw-semibold mb-2">{{ product.name }}</h5>
+                            <p class="price-tag mb-4 fw-bold">${{ product.price }}</p>
+                            <a href="{% url 'product_detail' product.id %}" class="btn btn-primary view-btn mt-auto">View Product</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info rounded-4 mb-0">No products available.</div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

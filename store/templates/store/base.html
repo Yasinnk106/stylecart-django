@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}StyleCart{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("stylecart-theme");
+            if (savedTheme === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+        })();
+    </script>
+    <style>
+        :root {
+            --sc-bg: #f3f6fb;
+            --sc-text: #1e2430;
+            --sc-surface: #ffffff;
+            --sc-border: rgba(15, 23, 42, 0.12);
+            --sc-accent: #0d6efd;
+            --sc-accent-dark: #0a58ca;
+            --sc-muted: #7a8598;
+        }
+
+        [data-theme="dark"] {
+            --sc-bg: #0e1525;
+            --sc-text: #e6ecf8;
+            --sc-surface: #151f33;
+            --sc-border: rgba(170, 190, 230, 0.22);
+            --sc-muted: #9aa9c8;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: radial-gradient(circle at top right, #e6eeff 0%, var(--sc-bg) 40%, #eef2f8 100%);
+            color: var(--sc-text);
+        }
+
+        [data-theme="dark"] body {
+            background: radial-gradient(circle at top right, #1a2740 0%, var(--sc-bg) 42%, #0b1220 100%);
+        }
+
+        .card,
+        .table,
+        .dropdown-menu,
+        .alert,
+        .form-control,
+        .form-select,
+        .input-group-text {
+            background-color: var(--sc-surface);
+            color: var(--sc-text);
+            border-color: var(--sc-border);
+        }
+
+        [data-theme="dark"] .text-muted,
+        [data-theme="dark"] .small.text-secondary {
+            color: #9fb0d4 !important;
+        }
+
+        [data-theme="dark"] .table-light,
+        [data-theme="dark"] .table > :not(caption) > * > * {
+            background-color: #1b2740;
+            color: #dfe7f8;
+            border-color: rgba(170, 190, 230, 0.2);
+        }
+
+        [data-theme="dark"] .btn-outline-secondary {
+            color: #d7e2fb;
+            border-color: rgba(170, 190, 230, 0.4);
+        }
+
+        [data-theme="dark"] .btn-outline-secondary:hover {
+            background-color: #223354;
+            border-color: #3c5d92;
+            color: #ffffff;
+        }
+
+        .sc-navbar-wrap {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            padding: 0.75rem 0;
+            background: linear-gradient(180deg, rgba(243, 246, 251, 0.78) 0%, rgba(243, 246, 251, 0.35) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 10px 28px rgba(17, 24, 39, 0.08);
+        }
+
+        .sc-navbar {
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            background: linear-gradient(115deg, rgba(16, 24, 40, 0.9), rgba(36, 56, 92, 0.78));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .navbar-brand {
+            letter-spacing: 0.4px;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .sc-main-nav .nav-link {
+            position: relative;
+            color: rgba(237, 242, 255, 0.84);
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+
+        .sc-main-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0.75rem;
+            right: 0.75rem;
+            bottom: 0.3rem;
+            height: 2px;
+            background: #8ab4ff;
+            border-radius: 999px;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.25s ease;
+        }
+
+        .sc-main-nav .nav-link:hover,
+        .sc-main-nav .nav-link.active {
+            color: #ffffff;
+        }
+
+        .sc-main-nav .nav-link:hover::after,
+        .sc-main-nav .nav-link.active::after {
+            transform: scaleX(1);
+        }
+
+        .sc-cart-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            text-decoration: none;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .sc-cart-link:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .sc-cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -4px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 0.35rem;
+            border-radius: 999px;
+            background: #ff6b6b;
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sc-auth-btn {
+            border-radius: 999px;
+            padding: 0.45rem 0.95rem;
+            font-weight: 600;
+        }
+
+        .sc-user-btn {
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 999px;
+            color: #ffffff;
+            padding: 0.4rem 0.9rem;
+        }
+
+        .sc-user-btn:hover,
+        .sc-user-btn:focus {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .sc-search-form {
+            min-width: 240px;
+            max-width: 320px;
+        }
+
+        .sc-search-input {
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        .sc-search-input::placeholder {
+            color: rgba(255, 255, 255, 0.68);
+        }
+
+        .sc-search-input:focus {
+            border-color: rgba(138, 180, 255, 0.9);
+            box-shadow: 0 0 0 0.2rem rgba(138, 180, 255, 0.2);
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+        }
+
+        .sc-search-btn {
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+        }
+
+        .sc-search-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+        }
+
+        .sc-theme-btn {
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: #ffffff;
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sc-theme-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+        }
+
+        .sc-footer {
+            background: #121826;
+            color: #d8deea;
+        }
+
+        .sc-footer a {
+            color: #b7c0d3;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .sc-footer a:hover {
+            color: #ffffff;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="sc-navbar-wrap">
+        <nav class="navbar navbar-expand-lg navbar-dark sc-navbar py-2">
+            <div class="container">
+                <a class="navbar-brand" href="{% url 'home' %}">StyleCart</a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 sc-main-nav">
+                        <li class="nav-item">
+                            <a class="nav-link px-lg-3 {% if active_page == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-lg-3 {% if active_page == 'men' %}active{% endif %}" href="{% url 'men_products' %}">Men</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-lg-3 {% if active_page == 'women' %}active{% endif %}" href="{% url 'women_products' %}">Women</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-lg-3 {% if active_page == 'kids' %}active{% endif %}" href="{% url 'kids_products' %}">Kids</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 ms-lg-3">
+                        <form class="d-flex sc-search-form" role="search" action="{% url 'search_products' %}" method="get">
+                            <input class="form-control form-control-sm sc-search-input" type="search" name="q" placeholder="Search products..." aria-label="Search products" value="{{ request.GET.q|default:'' }}">
+                            <button class="btn btn-sm sc-search-btn ms-2" type="submit" aria-label="Search">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </form>
+
+                        <a class="sc-cart-link" href="{% url 'cart' %}" aria-label="Cart">
+                            <i class="bi bi-bag fs-5"></i>
+                            <span class="sc-cart-badge">{{ cart_item_count }}</span>
+                        </a>
+
+                        <button id="themeToggle" type="button" class="btn sc-theme-btn" aria-label="Toggle dark mode">
+                            <i class="bi bi-moon-stars"></i>
+                        </button>
+
+                        {% if user.is_authenticated %}
+                            <div class="dropdown">
+                                <button class="btn dropdown-toggle sc-user-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    {{ user.username }}
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                                    <li><a class="dropdown-item" href="{% url 'wishlist' %}">Wishlist</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'my_orders' %}">My Orders</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{% url 'logout' %}">Logout</a></li>
+                                </ul>
+                            </div>
+                        {% else %}
+                            <a class="btn btn-outline-light sc-auth-btn" href="{% url 'login' %}">Login</a>
+                            <a class="btn btn-primary sc-auth-btn" href="{% url 'signup' %}">Signup</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <footer class="sc-footer mt-5 py-4 py-md-5">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-3">
+                <div class="fw-bold fs-5">StyleCart</div>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'home' %}">Home</a>
+                    <a href="{% url 'men_products' %}">Men</a>
+                    <a href="{% url 'women_products' %}">Women</a>
+                    <a href="{% url 'kids_products' %}">Kids</a>
+                    <a href="{% url 'cart' %}">Cart</a>
+                </div>
+            </div>
+            <div class="small text-secondary">© 2026 StyleCart. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (() => {
+            const toggleBtn = document.getElementById("themeToggle");
+            if (!toggleBtn) return;
+
+            const icon = toggleBtn.querySelector("i");
+            const root = document.documentElement;
+
+            const syncIcon = () => {
+                const isDark = root.getAttribute("data-theme") === "dark";
+                icon.className = isDark ? "bi bi-sun" : "bi bi-moon-stars";
+            };
+
+            syncIcon();
+
+            toggleBtn.addEventListener("click", () => {
+                const isDark = root.getAttribute("data-theme") === "dark";
+                if (isDark) {
+                    root.removeAttribute("data-theme");
+                    localStorage.setItem("stylecart-theme", "light");
+                } else {
+                    root.setAttribute("data-theme", "dark");
+                    localStorage.setItem("stylecart-theme", "dark");
+                }
+                syncIcon();
+            });
+        })();
+    </script>
+</body>
+</html>
